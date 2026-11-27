@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You Dear</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Matching Yellow Background */
+        body {
+            background-color: #FFD700;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            width: 100%;
+            max-width: 420px;
+            padding: 50px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        /* Rose Color Message */
+        h1 {
+            color: #FF007F; /* Bright Rose */
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555555;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        a.back-link {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #007BFF;
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        a.back-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Thank You Dear</h1>
+        <p id="confirmation-text">Your details have been submitted successfully.</p>
+        <a href="index.html" class="back-link">Back to Form</a>
+    </div>
+
+    <script>
+        // Optional: Reads the user's name from the URL to personalize the message
+        const params = new URLSearchParams(window.location.search);
+        const userName = params.get('name');
+        if (userName) {
+            document.getElementById('confirmation-text').textContent = 
+                `Thank you, ${userName}! Your details have been submitted successfully.`;
+        }
+    </script>
+
+</body>
+</html>
